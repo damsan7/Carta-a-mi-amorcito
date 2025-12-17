@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz navidad mi amor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --vino:#7a1e3a;
+  --blanco:#ffffff;
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%;margin:0;}
+
+body{
+  font-family:Poppins,system-ui;
+  background:
+    radial-gradient(circle at 30% 20%, #ffd6e0, transparent 50%),
+    radial-gradient(circle at 80% 80%, #ff9fb3, transparent 40%),
+    linear-gradient(160deg, #7a1e3a, #ff5c8d);
+  overflow:hidden;
+}
+
+/* Corazones */
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.heart{
+  position:absolute;
+  top:-10vh;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg);}
+}
+
+/* Layout */
+.wrap{
+  position:relative;
+  z-index:5;
+  height:100%;
+  display:grid;
+  place-items:center;
+}
+.card{
+  width:min(680px,92vw);
+  padding:22px;
+  border-radius:24px;
+  background:#ffffff15;
+  backdrop-filter:blur(6px);
+  box-shadow:0 20px 60px #0008;
+}
+
+.header{text-align:center;}
+.header h1{font-size:22px; color:#fff;}
+
+/* Sobre */
+.envelope{
+  position:relative;
+  width:500px;
+  max-width:90vw;
+  height:280px;
+  margin:20px auto;
+  perspective:1200px;
+}
+.env-body{
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  background:linear-gradient(180deg,#fff0f4,#ffc5d1,#ff9fb3);
+}
+.env-flap{
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 0,100% 0,50% 65%);
+  background:#ffb5c4;
+  transform-origin:top;
+  transition:1s;
+  z-index:3;
+}
+.envelope.open .env-flap{
+  transform:rotateX(-180deg);
+}
+
+.seal{
+  position:absolute;
+  top:120px;
+  left:50%;
+  transform:translateX(-50%);
+  width:70px;
+  height:70px;
+  background:#b30e35;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  color:white;
+  z-index:4;
+  transition:.3s;
+}
+.seal.hide{
+  opacity:0;
+  transform:translateX(-50%) scale(.3);
+}
+
+/* Carta */
+.paper{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, 100%) scale(0.9);
+  width:90%;
+  max-height:80vh;
+  padding:25px;
+  background:#fdf6e3;
+  color:#4b2a1e;
+  opacity:0;
+  overflow-y:auto;
+  transition:all .8s ease;
+  z-index:5;
+}
+.envelope.open .paper{
+  transform:translate(-50%, -50%) scale(1);
+  opacity:1;
+}
+
+.paper h2{
+  font-family:"Great Vibes",cursive;
+  color:#7a1e3a;
+  font-size:40px;
+}
+.paper p{
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* Botones */
+.btn-open{
+  display:block;
+  margin:20px auto 0;
+  padding:10px 20px;
+  border:none;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+}
+.controls{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:9999;
+}
+.pill{
+  padding:8px 14px;
+  border:none;
+  border-radius:999px;
+  font-weight:700;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="wrap">
+  <div class="card">
+
+    <div class="header">
+      <h1>Para mi amorcito💌</h1>
+    </div>
+
+    <div class="envelope" id="envelope">
+      <div class="env-body"></div>
+      <div class="env-flap"></div>
+      <div class="seal" id="seal">🤍</div>
+
+      <div class="paper">
+        <h2>Querido Oscarsito</h2>
+        <p>
+          Esta es nuestra primera Navidad y, aunque hoy no estemos juntos, quiero que sepas cuánto te quiero. Me encantaría abrazarte, llenarte de besitos y pasar este día a tu lado, pero aun así te siento muy cerca de mi corazón ❤️.
+
+Aunque llevamos poco tiempo, desde que llegaste a mi vida supe que de verdad quería estar contigo, hacerte muy feliz y compartir contigo todo lo bonito que tengo para dar. Al principio tenía miedo, pero hoy ese miedo se transformó en felicidad, porque me hace muy feliz tenerte a mi lado y compartir contigo todo lo que siento 💕.
+
+Y mi amorcito, nunca pienses que voy a dejarte,okey? Por que yo quiero estar contigo siempre, pase lo que pase. Aquí estoy y aquí me quedare a tu lado. Quiero cuidarte, apoyarte y caminar contigo poco a poco. Eres muy importante para mí y vales demasiado, entendido?.
+
+Gracias por estar en mi vida y por amarme tan bonito al igual que hacerme sentir tan especial 🥹❤️.
+
+Feliz Navidad, mi amorcito. Que esta sea la primera de muchas más. 💞
+        </p>
+        <p>
+        <p>
+          Te amo hoy, mañana y siempre.
+        </p>
+        <p><strong>Con amor, Estefany ❤️</strong></p>
+      </div>
+    </div>
+
+    <button class="btn-open" id="openBtn">Abrir carta</button>
+
+  </div>
+</div>
+
+<div class="controls">
+  <button class="pill" id="closeBtn" style="display:none">✖ Cerrar</button>
+</div>
+
+<!-- 🎵 Música -->
+<audio id="music" src="snowman.mp3.mp3" loop></audio>
+
+<script>
+// Corazones
+const hearts=document.getElementById("hearts");
+for(let i=0;i<25;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=6+Math.random()*8+"s";
+  hearts.appendChild(h);
+}
+
+// Carta y música
+const envelope=document.getElementById("envelope");
+const openBtn=document.getElementById("openBtn");
+const closeBtn=document.getElementById("closeBtn");
+const seal=document.getElementById("seal");
+const music=document.getElementById("music");
+
+openBtn.onclick=()=>{
+  envelope.classList.add("open");
+  seal.classList.add("hide");
+  openBtn.style.display="none";
+  closeBtn.style.display="inline-block";
+  music.volume=0.6;
+  music.play();
+};
+
+closeBtn.onclick=()=>{
+  envelope.classList.remove("open");
+  seal.classList.remove("hide");
+  closeBtn.style.display="none";
+  openBtn.style.display="block";
+  music.pause();
+  music.currentTime=0;
+};
+</script>
+
+</body>
+</html>
